@@ -24,7 +24,7 @@ export function UserTabs({ userId, privileges }: { userId: string; privileges: P
             key={tab.value}
             value={tab.value}
             nativeButton={false}
-            render={<Link href={`/admin/users/${userId}/${tab.value}`} />}
+            render={<Link href={`/admin/users/${userId}/${tab.value}`} scroll={false} />}
           >
             {tab.label}
           </TabsTrigger>

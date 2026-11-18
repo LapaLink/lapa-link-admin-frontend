@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react"
 
+import { LinkPending } from "@/components/admin/link-pending"
 import { TableHead } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
@@ -43,9 +44,14 @@ export function SortableHead({
 
   return (
     <TableHead aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : undefined} className={className}>
-      <Link href={href} className="-mx-1 inline-flex items-center gap-1 rounded px-1 hover:text-foreground">
+      <Link
+        href={href}
+        scroll={false}
+        className="-mx-1 inline-flex items-center gap-1 rounded px-1 hover:text-foreground has-[[data-pending]]:animate-pulse"
+      >
         {label}
         <Icon className={cn("size-3.5", !active && "opacity-40")} aria-hidden />
+        <LinkPending />
       </Link>
     </TableHead>
   )

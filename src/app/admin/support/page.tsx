@@ -62,7 +62,7 @@ async function SupportQuestions({ searchParams }: { searchParams: Promise<Search
               key={item.value}
               value={item.value}
               nativeButton={false}
-              render={<Link href={`/admin/support?status=${item.value}`} />}
+              render={<Link href={`/admin/support?status=${item.value}`} scroll={false} />}
             >
               {item.label}
             </TabsTrigger>

@@ -1,6 +1,8 @@
 import * as React from "react"
+import Link from "next/link"
 import { cn } from "cn"
 
+import { LinkPending } from "@/components/admin/link-pending"
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
@@ -44,19 +46,29 @@ function PaginationLink({
   size = "icon",
   ...props
 }: PaginationLinkProps) {
+  const { href, children, ...rest } = props
+  const common = {
+    "aria-current": isActive ? ("page" as const) : undefined,
+    "data-slot": "pagination-link",
+    "data-active": isActive,
+    ...rest,
+  }
   return (
     <Button
       variant={isActive ? "outline" : "ghost"}
       size={size}
-      className={cn(className)}
+      className={cn("has-[[data-pending]]:animate-pulse", className)}
       nativeButton={false}
       render={
-        <a
-          aria-current={isActive ? "page" : undefined}
-          data-slot="pagination-link"
-          data-active={isActive}
-          {...props}
-        />
+        // Client-side navigation that keeps the scroll position; without an href the link is disabled.
+        href ? (
+          <Link href={href} scroll={false} {...common}>
+            {children}
+            <LinkPending />
+          </Link>
+        ) : (
+          <a {...common}>{children}</a>
+        )
       }
     />
   )
