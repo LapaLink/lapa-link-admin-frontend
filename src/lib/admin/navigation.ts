@@ -47,6 +47,13 @@ export const NAVIGATION: { title: string | null; items: NavigationItem[] }[] = [
         privilege: "CONTENT_MODERATE",
       },
       {
+        title: "Истории на проверке",
+        description: "Модерация записей «Было / Стало»",
+        href: "/admin/story-updates",
+        icon: ShieldCheckIcon,
+        privilege: "CONTENT_MODERATE",
+      },
+      {
         title: "Жалобы",
         description: "Жалобы пользователей на объявления, других пользователей и чаты",
         href: "/admin/complaints",
@@ -122,6 +129,20 @@ export const NAVIGATION: { title: string | null; items: NavigationItem[] }[] = [
         description: "Лимиты операций пользователей и баны при превышении",
         href: "/admin/limits",
         icon: GaugeIcon,
+        privilege: "SETTINGS_MANAGE",
+      },
+      {
+        title: "Этапы истории",
+        description: "Настройка обязательных и финального этапов истории",
+        href: "/admin/story-checkpoints",
+        icon: BookOpenIcon,
+        privilege: "SETTINGS_MANAGE",
+      },
+      {
+        title: "Очки рейтинга",
+        description: "Правила начисления очков за историю",
+        href: "/admin/point-rules",
+        icon: AwardIcon,
         privilege: "SETTINGS_MANAGE",
       },
       {
